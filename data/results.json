@@ -83,6 +83,47 @@
    "verified": true,
    "winner": "home"
   },
+  "60bd77b2-fb0e-45e6-a5a8-bc259f80d9cb": {
+   "awayMp": "7557d918-b4c7-47b3-bd74-6c23bdf2dccb",
+   "awayScore": 46,
+   "date": "2026-11-24",
+   "forfeit": false,
+   "gameId": "hi26-0065",
+   "homeMp": "d61708d8-de05-441f-a153-3c1a95a1d6d4",
+   "homeScore": 74,
+   "neutral": null,
+   "source": "scores-page",
+   "state": "applied",
+   "winner": "home"
+  },
+  "8124db56-e7d8-44a1-91b2-e37e1129634a": {
+   "awayMp": "19b2c12e-afad-44ce-8667-50946df90184",
+   "awayScore": 64,
+   "date": "2026-11-24",
+   "forfeit": false,
+   "gameId": "hi26-x003",
+   "gameType": "conference",
+   "homeMp": "6c7f62e6-deaa-460b-a2b8-0225ea31d195",
+   "homeScore": 55,
+   "neutral": false,
+   "source": "scores-page",
+   "state": "applied",
+   "verified": true,
+   "winner": "away"
+  },
+  "8fcab5ea-5d15-4565-8954-11e8391a3ca8": {
+   "awayMp": "4bb21482-9d7a-4e64-89fd-25a8445c0bd9",
+   "awayScore": 25,
+   "date": "2026-11-24",
+   "forfeit": false,
+   "gameId": "hi26-0120",
+   "homeMp": "561fe199-7e28-4935-92dc-ddeef14eec75",
+   "homeScore": 67,
+   "neutral": null,
+   "source": "scores-page",
+   "state": "applied",
+   "winner": "home"
+  },
   "a297a611-6a37-4422-a29c-19363931886d": {
    "awayMp": "19b2c12e-afad-44ce-8667-50946df90184",
    "awayScore": 66,
