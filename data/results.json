@@ -249,6 +249,18 @@
    "state": "unlisted",
    "winner": "away"
   },
+  "63e71919-4126-4048-ba96-d608ff02c92c": {
+   "awayMp": "23bae8a4-95f3-4f43-99bb-9c0a28566b66",
+   "awayScore": 41,
+   "date": "2026-12-08",
+   "forfeit": false,
+   "homeMp": "1e382a19-1a6b-4766-81a6-6e8e33b6e5e2",
+   "homeScore": 33,
+   "neutral": null,
+   "source": "scores-page",
+   "state": "unlisted",
+   "winner": "away"
+  },
   "651cdaeb-4012-42cc-ae1e-4d724ffff933": {
    "awayMp": "d61708d8-de05-441f-a153-3c1a95a1d6d4",
    "awayScore": 37,
@@ -543,6 +555,19 @@
    "state": "unlisted",
    "winner": "away"
   },
+  "c5a0c822-72ca-4410-85d0-edb47b9ebc16": {
+   "awayMp": "04e273ab-e099-4380-9f14-bc03513cd072",
+   "awayScore": 47,
+   "date": "2026-12-08",
+   "forfeit": false,
+   "gameId": "hi26-0109",
+   "homeMp": "f9a78201-53fd-4ec5-a620-b919d0674414",
+   "homeScore": 35,
+   "neutral": null,
+   "source": "scores-page",
+   "state": "applied",
+   "winner": "away"
+  },
   "c5bd79b9-71e4-4f10-8f95-146fb8de7907": {
    "awayMp": "04e273ab-e099-4380-9f14-bc03513cd072",
    "awayScore": 54,
@@ -580,6 +605,19 @@
    "source": "scores-page",
    "state": "applied",
    "winner": "away"
+  },
+  "d06380e4-867a-4c2b-b963-a168fb89e364": {
+   "awayMp": "7557d918-b4c7-47b3-bd74-6c23bdf2dccb",
+   "awayScore": 40,
+   "date": "2026-12-08",
+   "forfeit": false,
+   "gameId": "hi26-0110",
+   "homeMp": "67df60c9-3220-47db-8ebf-e9a511d081c0",
+   "homeScore": 47,
+   "neutral": null,
+   "source": "scores-page",
+   "state": "applied",
+   "winner": "home"
   },
   "d5f0b5d5-17c7-4f85-b772-04ea1deaa89a": {
    "awayMp": "14d9aed0-7eac-4c13-bed5-0fd75f3b5535",
@@ -654,6 +692,19 @@
    "gameId": "hi26-0095",
    "homeMp": "4bb21482-9d7a-4e64-89fd-25a8445c0bd9",
    "homeScore": 26,
+   "neutral": null,
+   "source": "scores-page",
+   "state": "applied",
+   "winner": "away"
+  },
+  "fd6137bf-1413-4fb3-9125-7141727a1b35": {
+   "awayMp": "6c7f62e6-deaa-460b-a2b8-0225ea31d195",
+   "awayScore": 68,
+   "date": "2026-12-08",
+   "forfeit": false,
+   "gameId": "hi26-0107",
+   "homeMp": "4bb21482-9d7a-4e64-89fd-25a8445c0bd9",
+   "homeScore": 41,
    "neutral": null,
    "source": "scores-page",
    "state": "applied",
