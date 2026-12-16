@@ -823,6 +823,21 @@
    "state": "applied",
    "winner": "away"
   },
+  "ce543d6e-ca24-4cf4-a7d3-771d549f91be": {
+   "awayMp": "f30ca844-ad3e-489f-8ff1-68fdd3f8d42e",
+   "awayScore": 52,
+   "date": "2026-12-15",
+   "forfeit": false,
+   "gameId": "hi26-x006",
+   "gameType": "non-conference",
+   "homeMp": "7b9da313-1e94-42bb-9d84-7e0d8567230e",
+   "homeScore": 81,
+   "neutral": false,
+   "source": "scores-page",
+   "state": "applied",
+   "verified": true,
+   "winner": "home"
+  },
   "d06380e4-867a-4c2b-b963-a168fb89e364": {
    "awayMp": "7557d918-b4c7-47b3-bd74-6c23bdf2dccb",
    "awayScore": 40,
