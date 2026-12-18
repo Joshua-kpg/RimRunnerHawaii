@@ -1,6 +1,19 @@
 {
  "about": "RimRunnerHawaii 2026-27 finals ledger, written by scripts/update_scores.py. Keyed by MaxPreps contest id. homeMp/awayMp are MaxPreps team ids. state: applied | unlisted (one team not in our list; counts for records only) | pending (final between listed teams with no scheduled game yet; awaiting team-page check) | ignored.",
  "finals": {
+  "03517552-3de4-41d7-b7c7-aa0c1061b76e": {
+   "awayMp": "34cb903c-7f2c-48e0-b38a-ce5f4c063545",
+   "awayScore": 44,
+   "date": "2026-12-17",
+   "forfeit": false,
+   "gameId": "hi26-0189",
+   "homeMp": "04e273ab-e099-4380-9f14-bc03513cd072",
+   "homeScore": 55,
+   "neutral": null,
+   "source": "scores-page",
+   "state": "applied",
+   "winner": "home"
+  },
   "037e37fc-2dd4-4964-8ddf-cb7497303687": {
    "awayMp": "2b6b45d3-4465-4750-ba48-a273b674e37c",
    "awayScore": 103,
