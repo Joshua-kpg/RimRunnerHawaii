@@ -437,12 +437,14 @@ def verify_new(site, ledger, http, args, budget):
 
 def find_game(site, e, cid, claimed):
     h, a = site.mp2slug.get(e["homeMp"]), site.mp2slug.get(e["awayMp"])
+    if h is None or a is None:
+        return None, ""
     pair = {h, a}
     free = lambda g: g["id"] not in claimed
     same = [g for g in site.games if {g["homeId"], g["awayId"]} == pair and g["date"] == e["date"] and free(g)]
     if same:
         return same[0], "pair+date"
-    byc = [g for g in site.games if g.get("maxprepsContestId") == cid and free(g)]
+    byc = [g for g in site.games if g.get("maxprepsContestId") == cid and {g["homeId"], g["awayId"]} == pair and free(g)]
     if byc:
         return byc[0], "contest-id (rescheduled)"
     d0 = dt.date.fromisoformat(e["date"])
@@ -456,7 +458,46 @@ def find_game(site, e, cid, claimed):
 def apply(site, ledger):
     """Bake the ledger into site.games / site.teams. Idempotent."""
     gid = {g["id"]: g for g in site.games}
+    # Rebuilds renumber games. A stored id is valid only if it still identifies the same teams and game.
+    # Clear stale mappings so the ledger score is matched again by teams, date, or contest id.
+    stale = []
+    for cid, e in ledger["finals"].items():
+        if e.get("state") in ("unlisted", "ignored") or not e.get("gameId"):
+            continue
+        g = gid.get(e["gameId"])
+        h, a = site.mp2slug.get(e["homeMp"]), site.mp2slug.get(e["awayMp"])
+        valid = g is not None and h is not None and a is not None and {g["homeId"], g["awayId"]} == {h, a}
+        if valid and g["date"] != e["date"]:
+            exact = any({x["homeId"], x["awayId"]} == {h, a} and x["date"] == e["date"] for x in site.games)
+            valid = g.get("maxprepsContestId") == cid and not exact
+        if not valid:
+            if g is not None:
+                stale.append((g["id"], e))
+            e.pop("gameId", None)
     claimed = {e.get("gameId") for e in ledger["finals"].values() if e.get("gameId")}
+    # Reserve exact pair/date matches before any rescheduled fallback can take them.
+    reserved = {}
+    for cid, e in ledger["finals"].items():
+        if e.get("state") in ("unlisted", "ignored") or e.get("gameId"):
+            continue
+        pair = {site.mp2slug.get(e["homeMp"]), site.mp2slug.get(e["awayMp"])}
+        if None in pair:
+            continue
+        for g in site.games:
+            if {g["homeId"], g["awayId"]} == pair and g["date"] == e["date"] and g["id"] not in claimed and g["id"] not in reserved.values():
+                reserved[cid] = g["id"]
+                break
+    # Remove only the erroneous scores that a stale mapping wrote onto a different game.
+    for oldid, e in stale:
+        g = gid[oldid]
+        if oldid in claimed:
+            continue
+        same_orientation = (g.get("homeScore"), g.get("awayScore")) in (
+            (e.get("homeScore"), e.get("awayScore")), (e.get("awayScore"), e.get("homeScore")))
+        if g.get("status") == "final" and g.get("date") == e["date"] and same_orientation:
+            g["status"] = "scheduled"; g["homeScore"] = None; g["awayScore"] = None
+            g.pop("result", None)
+            log(f"  cleared misplaced final from {oldid}: {g['awayId']} @ {g['homeId']} {g['date']}")
     m = re.match(r"(.*?)\d+$", site.games[0]["id"]) if site.games else None
     prefix = m.group(1) if m else "hi26-"
     stats = {"matched": 0, "rescheduled": 0, "added": 0, "pending": 0}
@@ -465,13 +506,19 @@ def apply(site, ledger):
             continue
         g = gid.get(e.get("gameId"))
         if g is None:
-            g, how = find_game(site, e, cid, claimed)
+            others = {v for k, v in reserved.items() if k != cid}
+            if cid in reserved and reserved[cid] not in claimed:
+                g, how = gid[reserved[cid]], "pair+date"
+            else:
+                g, how = find_game(site, e, cid, claimed | others)
             if g is not None:
                 if g["date"] != e["date"]:
                     log(f"  rescheduled: {g['id']} {g['awayId']} @ {g['homeId']} {g['date']} -> {e['date']} ({how})")
                     stats["rescheduled"] += 1
             elif e.get("verified"):
                 n = 1 + sum(1 for x in site.games if x["id"].startswith(prefix + "x"))
+                while f"{prefix}x{n:03d}" in gid:
+                    n += 1
                 hs, as_ = site.mp2slug[e["homeMp"]], site.mp2slug[e["awayMp"]]
                 g = {"id": f"{prefix}x{n:03d}", "date": e["date"], "homeId": hs, "awayId": as_, "homeScore": None,
                      "awayScore": None, "status": "scheduled", "predictedHome": 0, "predictedAway": 0, "homeWinPct": 0.5,
